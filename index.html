@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPlanner - Aplikasi Gym Terintegrasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========================================================
+     NAVBAR UTAMA (Tersembunyi sebelum login)
+     ======================================================== -->
+<header id="app-nav">
+    <div class="logo" onclick="navigateTo('section-dashboard')">Fit<span>Planner</span></div>
+    <nav class="nav-links">
+        <a onclick="navigateTo('section-dashboard')">Home</a>
+        <a onclick="navigateTo('section-absensi')">Absensi</a>
+        <a onclick="navigateTo('section-jadwal')">Jadwal</a>
+        <a onclick="navigateTo('section-latihan-main')">Latihan</a>
+        <a onclick="navigateTo('section-profile')">Profil</a>
+    </nav>
+</header>
+
+
+<!-- ========================================================
+     HALAMAN HOME (LANDING PAGE)
+     ======================================================== -->
+<section id="section-home" class="page-section active">
+
+    <header class="home-navbar">
+        <div class="logo" onclick="navigateTo('section-home')">Fit<span>Planner</span></div>
+        <nav class="nav-links home-nav-links">
+            <a onclick="navigateTo('section-home')">Home</a>
+            <a onclick="goToLoginFromHome()">Absensi</a>
+            <a onclick="goToLoginFromHome()">Jadwal</a>
+            <a onclick="goToLoginFromHome()">Latihan</a>
+            <a onclick="scrollToFooter()">Hubungi Kami</a>
+        </nav>
+        <div class="home-navbar-actions">
+            <span class="home-login-link" onclick="navigateTo('section-login')">Log In</span>
+            <button class="btn-cta" onclick="scrollToGetStarted()">GET STARTED</button>
+        </div>
+    </header>
+
+    <div class="home-hero">
+        <img class="home-hero-img" src="aset/gym4.jpg" alt="Gym FT UMJ" onerror="this.style.display='none'">
+        <div class="home-hero-overlay"></div>
+        <div class="home-hero-content">
+            <h1 class="home-hero-title">Tingkatkan Pengalaman Latihanmu<br>Di Gym FT UMJ</h1>
+            <button class="btn-cta home-hero-btn" onclick="scrollToGetStarted()">Gabung Sekarang!</button>
+        </div>
+    </div>
+
+    <div class="home-gallery">
+        <h2 class="home-section-title">Galeri Gym FT UMJ</h2>
+        <div class="home-gallery-grid">
+            <div class="home-gallery-item"><img src="aset/gym1.jpg" alt="Galeri Gym 1"></div>
+            <div class="home-gallery-item"><img src="aset/gym2.jpg" alt="Galeri Gym 2"></div>
+            <div class="home-gallery-item"><img src="aset/gym3.jpg" alt="Galeri Gym 3"></div>
+            <div class="home-gallery-item"><img src="aset/gym4.jpg" alt="Galeri Gym 4"></div>
+        </div>
+    </div>
+
+    <!-- Form Get Started -->
+    <div class="auth-container gs-container" id="home-get-started">
+
+        <!-- Panel Kiri: Gambar + Motivasi -->
+        <div class="auth-left gs-left">
+            <div class="gs-overlay"></div>
+            <div class="gs-left-content">
+                <div class="auth-logo">Fit<span>Planner</span></div>
+                <div class="gs-tagline">
+                    <h2>Mulai Perjalanan<br>Fitness-mu Hari Ini</h2>
+                    <p>Bergabung bersama anggota aktif Gym FT UMJ dan raih target kebugaran Anda.</p>
+                    <ul class="gs-features">
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Kanan: Form Daftar Langsung -->
+        <div class="auth-right gs-right">
+            <h1 class="auth-title">Get Started Now</h1>
+            <p class="auth-subtitle">Daftar sekarang dan langsung mulai latihan</p>
+
+            <div id="home-reg-error" style="color:#dc2626; font-size:12px; margin-bottom:8px; display:none;"></div>
+            <div id="home-reg-success" style="color:#16a34a; font-size:12px; margin-bottom:8px; display:none;"></div>
+
+            <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" id="home-reg-name" class="input-field" placeholder="Masukkan nama lengkap">
+            </div>
+            <div class="form-group">
+                <label>NIM/NIDN</label>
+                <input type="text" id="home-reg-nim" class="input-field" placeholder="Masukkan NIM/NIDN">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="home-reg-email" class="input-field" placeholder="example@student.umj.ac.id">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="home-reg-password" class="input-field" placeholder="Minimal 6 karakter">
+            </div>
+            <div class="form-group">
+                <label>Jenis Kelamin</label>
+                <select id="home-reg-gender" class="input-field">
+                    <option value="" disabled selected>Pilih Jenis Kelamin</option>
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                </select>
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox" id="home-reg-terms">
+                <label for="home-reg-terms">Saya setuju dengan Syarat &amp; Ketentuan</label>
+            </div>
+
+            <button class="btn-primary" onclick="handleRegisterFromHome()">Daftar Sekarang</button>
+
+            <div class="auth-divider">
+                <p>SUDAH PUNYA AKUN?</p>
+                <button class="btn-outline" onclick="navigateTo('section-login')">Log In</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="home-footer" id="home-footer">
+        <div class="logo" style="font-size: 28px; cursor: default;">Fit<span>Planner</span></div>
+        <img src="aset/logo umj.png" alt="Logo UMJ" style="width: 80px; height: auto;">
+    </footer>
+
+</section>
+
+
+<!-- ========================================================
+     HALAMAN LOGIN
+     ======================================================== -->
+<section id="section-login" class="page-section">
+    <div class="auth-container">
+        <div class="auth-left">
+            <div class="auth-logo">Fit<span>Planner</span></div>
+        </div>
+        <div class="auth-right login-spacing">
+            <button class="back-link" onclick="navigateTo('section-signin')">← Kembali ke Pendaftaran</button>
+
+            <h1 class="auth-title">Selamat Datang!</h1>
+            <p class="auth-subtitle">Masuk ke akun Anda</p>
+
+            <div class="form-group">
+                <input type="text" id="login-id" class="input-field" placeholder="NIM/NIDN">
+            </div>
+            <div class="form-group">
+                <input type="password" id="login-password" class="input-field" placeholder="Password">
+                <span class="forgot-link" onclick="handleForgotPassword()">Lupa Password?</span>
+            </div>
+
+            <p id="login-error"></p>
+
+            <div class="checkbox-row">
+                <input type="checkbox" id="login-terms">
+                <label for="login-terms">Saya setuju dengan Syarat &amp; Ketentuan</label>
+            </div>
+
+            <button class="btn-primary" onclick="handleLogin()">Masuk</button>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================================
+     HALAMAN DASHBOARD (HOME SETELAH LOGIN)
+     ======================================================== -->
+<section id="section-dashboard" class="page-section">
+    <div class="dashboard-wrapper">
+
+        <!-- Greeting Banner -->
+        <div class="dashboard-banner">
+            <div class="dashboard-banner-text">
+                <p class="dashboard-greeting">Selamat Datang kembali,</p>
+                <h2 class="dashboard-username" id="dashboard-username">Pengguna</h2>
+                <p class="dashboard-tagline">Ayo mulai sesi latihan hari ini! 💪</p>
+            </div>
+            <div class="dashboard-banner-icon">🏋️</div>
+        </div>
+
+        <!-- Menu Utama -->
+        <h3 class="dashboard-section-label">Menu Utama</h3>
+        <div class="dashboard-grid">
+            <div class="dash-card" onclick="navigateTo('section-latihan-main')">
+                <div class="dash-card-icon">🏋️</div>
+                <div class="dash-card-title">Latihan</div>
+                <div class="dash-card-desc">Pilih program latihan sesuai target otot Anda</div>
+            </div>
+            <div class="dash-card" onclick="navigateTo('section-absensi')">
+                <div class="dash-card-icon">📋</div>
+                <div class="dash-card-title">Absensi</div>
+                <div class="dash-card-desc">Catat kehadiran sesi gym Anda hari ini</div>
+            </div>
+            <div class="dash-card" onclick="navigateTo('section-jadwal')">
+                <div class="dash-card-icon">📅</div>
+                <div class="dash-card-title">Jadwal</div>
+                <div class="dash-card-desc">Lihat jadwal &amp; sesi operasional gym</div>
+            </div>
+            <div class="dash-card" onclick="navigateTo('section-profile')">
+                <div class="dash-card-icon">👤</div>
+                <div class="dash-card-title">Profil</div>
+                <div class="dash-card-desc">Kelola data dan informasi akun Anda</div>
+            </div>
+        </div>
+
+        <!-- Quick Start Latihan -->
+        <h3 class="dashboard-section-label">Mulai Cepat — Pilih Area Latihan</h3>
+        <div class="dashboard-quick-workout">
+            <button class="quick-btn" onclick="showWorkout('dada')">💪 Dada</button>
+            <button class="quick-btn" onclick="showWorkout('perut')">🔥 Perut</button>
+            <button class="quick-btn" onclick="showWorkout('lengan')">🦾 Lengan</button>
+            <button class="quick-btn" onclick="showWorkout('kaki')">🦵 Kaki</button>
+            <button class="quick-btn" onclick="showWorkout('bahu')">🏅 Bahu</button>
+            <button class="quick-btn" onclick="showWorkout('back')">🏋️ Back</button>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ========================================================
+     HALAMAN ABSENSI
+     ======================================================== -->
+<section id="section-absensi" class="page-section">
+    <div class="page-wrapper">
+        <div class="content-card text-center">
+            <h2 class="card-title">Absensi Online</h2>
+            <p class="card-desc">Fakultas Teknik Universitas Muhammadiyah Jakarta</p>
+
+            <!-- Langkah 1: NIM & Status -->
+            <h3 class="step-title">1. NIM/NIDN &amp; Status Absen</h3>
+            <div class="flex-row">
+                <input type="text" id="absensi-nim" class="form-input flex-3" placeholder="Masukkan NIM/NIDN Anda">
+                <button class="btn-navy sm flex-1" onclick="checkNIM()">Cek</button>
+            </div>
+            <div class="radio-group" style="text-align: left;">
+                <p style="font-size: 13px; margin-bottom: 6px;">Pilih status:</p>
+                <label><input type="radio" name="abs_type" value="Masuk"> &nbsp;Masuk</label>
+                <label><input type="radio" name="abs_type" value="Keluar"> &nbsp;Keluar</label>
+            </div>
+
+            <!-- Langkah 2: Selfie -->
+            <h3 class="step-title">2. Liveness Check (Selfie)</h3>
+            <div class="camera-box">
+                <video id="webcam" autoplay playsinline></video>
+            </div>
+            <canvas id="photo-canvas" style="display: none;"></canvas>
+
+            <div class="flex-row">
+                <button class="btn-navy flex-1" style="margin-top: 0;" onclick="startCamera()">Buka Kamera</button>
+                <button class="btn-navy flex-1" style="margin-top: 0;" onclick="takeSelfie()">Ambil Selfie</button>
+            </div>
+            <div style="text-align: center; margin-top: 10px;">
+                <button class="btn-navy" style="width: 50%; background: #6c757d; margin-top: 0;"
+                    onclick="document.getElementById('upload-absensi').click()">Unggah Foto</button>
+                <input type="file" id="upload-absensi" hidden accept="image/*" onchange="uploadAbsensiPhoto(this)">
+            </div>
+
+            <p class="tip-text">Pastikan browser memberi izin akses kamera.</p>
+            <p id="nim-status"></p>
+            <img id="selfie-preview" src="" alt="Selfie Preview">
+
+            <!-- Langkah 3: Kirim -->
+            <h3 class="step-title">3. Kirim Absensi</h3>
+            <button class="btn-navy" onclick="submitAbsensi()">✅ Kirim Absensi</button>
+            <div id="absensi-result"></div>
+        </div>
+        <div id="absensi-result" style="display:none; margin-top: 20px; padding: 15px; border-radius: 8px;"></div>
+
+<div id="foto-preview-container" style="margin-top: 10px;">
+    <img id="foto-hasil-absensi" style="width: 200px; display: none;" />
+</div>
+    </div>
+</section>
+
+
+<!-- ========================================================
+     HALAMAN JADWAL
+     ======================================================== -->
+<section id="section-jadwal" class="page-section">
+    <div class="page-wrapper">
+        <div class="content-card">
+            <h2 class="card-title text-center">Jadwal Operasional Gym</h2>
+            <p class="card-desc text-center">Fakultas Teknik Universitas Muhammadiyah Jakarta</p>
+
+            <div class="schedule-item" onclick="animateEl(this)">
+                <span class="schedule-day">Senin – Jumat</span>
+                <span class="schedule-time">08.00 – 16.00 WIB</span>
+            </div>
+
+            <p class="schedule-label">Pembagian Sesi Khusus</p>
+
+            <div class="sched-grid">
+                <div class="sched-box male" onclick="animateEl(this)">
+                    <div class="sched-box-header">Khusus Laki-Laki</div>
+                    <div class="sched-box-body">
+                        <p>Senin, Selasa &amp; Kamis</p>
+                        <strong>08.00 – 16.00 WIB</strong>
+                    </div>
+                </div>
+                <div class="sched-box female" onclick="animateEl(this)">
+                    <div class="sched-box-header">Khusus Perempuan</div>
+                    <div class="sched-box-body">
+                        <p>Rabu &amp; Jumat</p>
+                        <strong>08.00 – 16.00 WIB</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="schedule-item weekend" onclick="animateEl(this)">
+                <span class="schedule-day">Sabtu</span>
+                <span class="schedule-time">08.00 – 13.00 WIB</span>
+            </div>
+
+            <div class="holiday-card" onclick="animateEl(this)">
+                <div class="holiday-icon">📅</div>
+                <div class="holiday-text">
+                    <strong>Hari Minggu &amp; Libur Nasional</strong>
+                    <p>Gym FT UMJ Tutup (Off-Day)</p>
+                </div>
+                <div class="holiday-badge">Tutup</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================================
+     HALAMAN PROFIL
+     ======================================================== -->
+<section id="section-profile" class="page-section">
+    <div class="page-wrapper">
+        <div class="content-card">
+            <h2 class="card-title">Edit Profil</h2>
+
+            <div class="profile-row">
+                <img id="profile-img"
+                     src="https://ui-avatars.com/api/?name=User&background=04173B&color=fff&size=128"
+                     class="profile-avatar" alt="Foto Profil">
+                <div class="profile-info">
+                    <h3 id="user-name">Nama Pengguna</h3>
+                    <p id="user-nim">NIM / NIDN</p>
+                </div>
+                <button class="btn-navy sm" onclick="document.getElementById('upload-photo').click()">Ubah Foto</button>
+                <input type="file" id="upload-photo" hidden accept="image/*" onchange="previewPhoto(this)">
+            </div>
+
+            <div class="field-group">
+                <label>Jenis Kelamin</label>
+                <select id="input-gender" class="styled-input" disabled>
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                </select>
+            </div>
+
+            <div class="flex-row">
+                <div class="field-group flex-1">
+                    <label>Berat Badan</label>
+                    <div class="unit-wrapper">
+                        <input type="number" id="input-weight" placeholder="60">
+                        <span>kg</span>
+                    </div>
+                </div>
+                <div class="field-group flex-1">
+                    <label>Tinggi Badan</label>
+                    <div class="unit-wrapper">
+                        <input type="number" id="input-height" placeholder="170">
+                        <span>cm</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol digabungkan agar seragam full-width -->
+            <button class="btn-navy" style="margin-top: 24px; background-color: #0678CC;" onclick="updatePassword()">Perbarui Password</button>
+            <button class="btn-navy" onclick="saveProfile()">Simpan Profil</button>
+            <button class="btn-logout" onclick="logout()">Keluar Akun</button>
+</section>
+
+
+<!-- ========================================================
+     HALAMAN LATIHAN UTAMA (MUSCLE MAP)
+     ======================================================== -->
+<section id="section-latihan-main" class="page-section">
+    <div class="latihan-wrapper">
+        <p class="page-title">Pilih Bagian Tubuh yang Ingin Anda Latih!</p>
+
+        <div class="main-grid">
+            <!-- Panel kiri: Placeholder manekin -->
+            <div class="mannequin-panel">
+                <h3>Klik kartu otot untuk mulai latihan</h3>
+                <div class="mannequin-placeholder">
+                    <!-- Simpan file SVG manekin Anda di folder yang sama dengan index.html
+                         dengan nama "manekin-tubuh.svg". Gambar akan otomatis muncul di sini. -->
+                    <img id="mannequin-img" src="aset/manekin-tubuh.svg" alt="Manekin Tubuh" class="mannequin-img"
+                         onload="this.parentElement.classList.add('has-image');"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <p style="display:none;">📌 Belum ada gambar manekin.<br>Klik "Upload Foto" di bawah,<br>atau simpan sebagai <strong>manekin-tubuh.svg</strong></p>
+                </div>
+            </div>
+
+            <!-- Panel kanan: Grid kartu otot -->
+            <div>
+                <div class="muscle-grid">
+
+                    <!-- PERUT -->
+                    <div class="muscle-card" id="card-perut" onclick="showWorkout('perut')">
+                        <span class="exercise-badge">3 Gerakan</span>
+                        <div class="muscle-card-label"><span class="dot"></span> Perut</div>
+                        <div class="muscle-img-box">
+                            <!-- Simpan file SVG otot Perut di folder yang sama dengan index.html
+                                 dengan nama "otot-perut.svg". Gambar akan otomatis tampil di sini. -->
+                            <img id="otot-img-perut" src="aset/otot-perut.svg" alt="Otot Perut" class="muscle-svg-img"
+                                 onload="this.parentElement.classList.add('has-image');"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <p class="muscle-img-placeholder-text" style="display:none;">📌 Belum ada gambar.<br>Klik "Upload Foto" di bawah,<br>atau simpan sebagai<br><code>otot-perut.svg</code></p>
+                        </div>
+                    </div>
+
+                    <!-- DADA -->
+                    <div class="muscle-card" id="card-dada" onclick="showWorkout('dada')">
+                        <span class="exercise-badge">3 Gerakan</span>
+                        <div class="muscle-card-label"><span class="dot"></span> Dada</div>
+                        <div class="muscle-img-box">
+                            <!-- Simpan file SVG otot Dada di folder yang sama dengan index.html
+                                 dengan nama "otot-dada.svg". Gambar akan otomatis tampil di sini. -->
+                            <img id="otot-img-dada" src="aset/otot-dada.svg" alt="Otot Dada" class="muscle-svg-img"
+                                 onload="this.parentElement.classList.add('has-image');"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <p class="muscle-img-placeholder-text" style="display:none;">📌 Belum ada gambar.<br>Klik "Upload Foto" di bawah,<br>atau simpan sebagai<br><code>otot-dada.svg</code></p>
+                        </div>
+                    </div>
+
+                    <!-- BAHU -->
+                    <div class="muscle-card" id="card-bahu" onclick="showWorkout('bahu')">
+                        <span class="exercise-badge">4 Gerakan</span>
+                        <div class="muscle-card-label"><span class="dot"></span> Bahu</div>
+                        <div class="muscle-img-box">
+                            <!-- Simpan file SVG otot Bahu di folder yang sama dengan index.html
+                                 dengan nama "otot-bahu.svg". Gambar akan otomatis tampil di sini. -->
+                            <img id="otot-img-bahu" src="aset/otot-bahu.svg" alt="Otot Bahu" class="muscle-svg-img"
+                                 onload="this.parentElement.classList.add('has-image');"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <p class="muscle-img-placeholder-text" style="display:none;">📌 Belum ada gambar.<br>Klik "Upload Foto" di bawah,<br>atau simpan sebagai<br><code>otot-bahu.svg</code></p>
+                        </div>
+                    </div>
+
+                    <!-- LENGAN -->
+                    <div class="muscle-card" id="card-lengan" onclick="showWorkout('lengan')">
+                        <span class="exercise-badge">5 Gerakan</span>
+                        <div class="muscle-card-label"><span class="dot"></span> Lengan</div>
+                        <div class="muscle-img-box">
+                            <!-- Simpan file SVG otot Lengan di folder yang sama dengan index.html
+                                 dengan nama "otot-lengan.svg". Gambar akan otomatis tampil di sini. -->
+                            <img id="otot-img-lengan" src="aset/otot-lengan.svg" alt="Otot Lengan" class="muscle-svg-img"
+                                 onload="this.parentElement.classList.add('has-image');"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <p class="muscle-img-placeholder-text" style="display:none;">📌 Belum ada gambar.<br>Klik "Upload Foto" di bawah,<br>atau simpan sebagai<br><code>otot-lengan.svg</code></p>
+                        </div>
+                    </div>
+
+                    <!-- KAKI -->
+                    <div class="muscle-card" id="card-kaki" onclick="showWorkout('kaki')">
+                        <span class="exercise-badge">5 Gerakan</span>
+                        <div class="muscle-card-label"><span class="dot"></span> Kaki</div>
+                        <div class="muscle-img-box">
+                            <!-- Simpan file SVG otot Kaki di folder yang sama dengan index.html
+                                 dengan nama "otot-kaki.svg". Gambar akan otomatis tampil di sini. -->
+                            <img id="otot-img-kaki" src="aset/otot-kaki.svg" alt="Otot Kaki" class="muscle-svg-img"
+                                 onload="this.parentElement.classList.add('has-image');"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <p class="muscle-img-placeholder-text" style="display:none;">📌 Belum ada gambar.<br>Klik "Upload Foto" di bawah,<br>atau simpan sebagai<br><code>otot-kaki.svg</code></p>
+                        </div>
+                    </div>
+
+                    <!-- BACK (PUNGGUNG) -->
+                    <div class="muscle-card" id="card-back" onclick="showWorkout('back')">
+                        <span class="exercise-badge">4 Gerakan</span>
+                        <div class="muscle-card-label"><span class="dot"></span> Back</div>
+                        <div class="muscle-img-box has-image">
+                           <img id="otot-img-kaki" src="aset/otot-punggung.svg" alt="Otot Kaki" class="muscle-svg-img"
+                                 onload="this.parentElement.classList.add('has-image');"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <p class="muscle-img-placeholder-text" style="display:none;">📌 Belum ada gambar.<br>Klik "Upload Foto" di bawah,<br>atau simpan sebagai<br><code>otot-kaki.svg</code></p>
+                        </div>
+                    </div>
+
+                    <!-- Info bar hover otot -->
+                    <div class="info-bar" id="muscle-info-bar">
+                        ✨ Sorot atau klik kartu otot untuk mulai latihan
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================================
+     HALAMAN DETAIL LATIHAN
+     ======================================================== -->
+<section id="section-latihan-detail" class="page-section">
+    <div class="detail-wrapper">
+        <div class="detail-header">
+            <button class="back-btn" onclick="navigateTo('section-latihan-main')">← Kembali</button>
+            <h1 id="workout-title">Latihan</h1>
+        </div>
+        <div id="exercise-list"></div>
+    </div>
+</section>
+
+
+<script src="script.js"></script>
+</body>
+</html>
