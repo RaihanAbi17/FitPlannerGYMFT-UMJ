@@ -821,15 +821,18 @@ window.addEventListener('DOMContentLoaded', () => {
     const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
     let lastSection = localStorage.getItem('currentSection');
 
+    // Pastikan elemen target memang benar-benar ada di HTML sebelum memuat halaman terakhir
+    if (lastSection && !document.getElementById(lastSection)) {
+        lastSection = isLoggedIn ? 'section-dashboard' : 'section-home';
+    }
+
     if (isLoggedIn) {
-        // Jika sudah login, jangan biarkan di halaman publik
-        if (!lastSection || lastSection === 'section-home' || lastSection === 'section-login' || lastSection === 'section-signin') {
+        if (!lastSection || lastSection === 'section-home' || lastSection === 'section-login') {
             lastSection = 'section-dashboard';
         }
         navigateTo(lastSection);
     } else {
-        // Jika belum login, pastikan hanya bisa akses halaman publik
-        if (!lastSection || (lastSection !== 'section-home' && lastSection !== 'section-login' && lastSection !== 'section-signin')) {
+        if (!lastSection || lastSection !== 'section-login') {
             lastSection = 'section-home';
         }
         navigateTo(lastSection);
